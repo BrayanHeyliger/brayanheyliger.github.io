@@ -371,3 +371,9 @@ section,.final,.trust,.hero,.tick,footer,.art,.rel,.hub{overflow-x:clip}
 
 .lang{font-weight:700;font-size:13px;color:var(--mu);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px;margin-right:10px;letter-spacing:.04em}.lang:hover{color:var(--tx)}
 @media(max-width:560px){nav.top .lang{display:none}}
+/* QA dic 2026 */
+.gc .more{color:#6a4bf0}[data-theme=dark] .gc .more{color:#b9a8ff}
+.crumb a{display:inline-block;padding:14px 6px;margin:-14px -6px}
+.lock .h4{margin:16px 0 4px;color:#fff;font-size:21px;letter-spacing:-.01em;font-weight:700}
+.gal .h5{grid-column:1/-1;margin:0;color:#fff;font-size:18px;align-self:center;font-weight:700}
+.gc h2{margin:0;font-size:21px;line-height:1.22;letter-spacing:-.015em;font-weight:700}
