@@ -147,3 +147,9 @@ html[data-theme=dark] .acts .main{background:var(--a);color:#fff}
 html[data-theme=dark] .theme{background:#161A24}
 html[data-theme=dark] .theme .sun{display:block;color:#FFD15C}
 html[data-theme=dark] .theme .moon{display:none}
+
+/* Celular: nada se sale de la pantalla (iPhone no se mueve de lado) */
+html,body{overflow-x:clip;max-width:100%}
+html{overscroll-behavior-x:none}
+body{touch-action:pan-y pinch-zoom}
+@media (max-width:640px){h1{font-size:min(46px,13.4vw)}}

@@ -3,4 +3,4 @@
 Página principal de HeyligerMedia, el estudio de apps para iPhone de Brayan Heyliger.
 Se publica en https://brayanheyliger.github.io/ (español) y https://brayanheyliger.github.io/en/ (inglés).
 
-Las páginas de soporte y privacidad de cada app siguen en https://brayanheyliger.github.io/aryvault-ios/.
+Cada app tiene su página: /aryvault/, /aryclean/ y /arywater/ (cada una con su privacy.html). Las direcciones viejas de /aryvault-ios/ siguen funcionando.
