@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brayanheyliger.github.io/sitemap.xml
