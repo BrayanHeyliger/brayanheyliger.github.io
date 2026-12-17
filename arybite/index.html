@@ -135,6 +135,10 @@ h2 { font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.1; margin: 0 0 12px; fo
 .shot:nth-child(odd) .phone { transform: rotate(-1.6deg); }
 .shot:nth-child(even) .phone { transform: rotate(1.6deg) translateY(14px); }
 .shot .cap { font-family: var(--hand); font-weight: 700; font-size: 1.55rem; color: var(--ink2); margin-top: 26px; line-height: 1.05; }
+.watch-shot { margin: 0 auto; max-width: 880px; }
+.watch-shot img { width: 100%; height: auto; display: block; }
+.watch-caps { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 880px; margin: -18px auto 0; text-align: center; font-size: 1.5rem; color: var(--ink2); line-height: 1.05; }
+@media (max-width: 640px) { .watch-caps { font-size: 1.05rem; } }
 
 /* Avi */
 .meet { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; }
@@ -323,6 +327,18 @@ footer .bye { font-family: var(--hand); font-weight: 700; font-size: 1.7rem; col
       <figure class="shot rise" style="margin:0"><div class="phone"><img class="es" loading="lazy" src="img/v2/es-caminoplus.jpg" alt="fecha y logros" width="590" height="1278"><img class="en" loading="lazy" src="img/v2/en-caminoplus.jpg" alt="date and badges" width="590" height="1278"></div><figcaption class="cap"><span class="es">fecha y logros</span><span class="en">date and badges</span></figcaption></figure>
       <figure class="shot rise" style="margin:0"><div class="phone"><img class="es" loading="lazy" src="img/v2/es-recorrido.jpg" alt="Avi te enseña" width="590" height="1278"><img class="en" loading="lazy" src="img/v2/en-recorrido.jpg" alt="Avi shows you around" width="590" height="1278"></div><figcaption class="cap"><span class="es">Avi te enseña</span><span class="en">Avi shows you around</span></figcaption></figure>
       <figure class="shot rise" style="margin:0"><div class="phone"><img class="es" loading="lazy" src="img/v2/es-ajustes.jpg" alt="a tu manera" width="590" height="1278"><img class="en" loading="lazy" src="img/v2/en-ajustes.jpg" alt="your way" width="590" height="1278"></div><figcaption class="cap"><span class="es">a tu manera</span><span class="en">your way</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="watch">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="hand"><span class="es">en tu muñeca</span><span class="en">on your wrist</span></span>
+        <h2><span class="es">AryBite en tu Apple Watch</span><span class="en">AryBite on your Apple Watch</span></h2>
+        <p><span class="es">Mira cuánto te queda hoy de un vistazo, anota una porción en segundos y lleva a Avi en la esfera del reloj.</span><span class="en">See what's left today at a glance, log a portion in seconds and keep Avi on your watch face.</span></p>
+      </div>
+      <figure class="watch-shot rise"><img class="es" loading="lazy" src="img/reloj/es.webp" alt="AryBite en el Apple Watch: porción, lo que te queda hoy y la esfera" width="1380" height="855"><img class="en" loading="lazy" src="img/reloj/en.webp" alt="AryBite on Apple Watch: portion, what's left today and the watch face" width="1380" height="855"></figure>
+      <div class="watch-caps hand"><span><span class="es">anota tu porción</span><span class="en">log a portion</span></span><span><span class="es">lo que te queda hoy</span><span class="en">what's left today</span></span><span><span class="es">Avi en la esfera</span><span class="en">Avi on your watch face</span></span></div>
     </div>
   </section>
 
