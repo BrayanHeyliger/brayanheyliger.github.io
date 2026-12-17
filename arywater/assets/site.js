@@ -50,7 +50,7 @@ if(ty&&!reduce){(async function(){var w=["Plip","Aju","Lumi"],k=0;await sleep(26
 var vp=$("#vphone");
 if(vp){
   var imgs=$$(".s img",vp),drop=$(".drop",vp),plus=$(".plus",vp),stat=$(".stat span",vp),k=0;
-  function label(n){return EN?n+" is filling up":n+" se está llenando"}
+  function label(n){return EN?n+"'s lagoon is filling up":"La laguna de "+n+" se llena"}
   (async function(){
     await new Promise(function(r){var t=setInterval(function(){if(H.classList.contains("ready")){clearInterval(t);r()}},60)});
     if(reduce)return;await sleep(1400);
@@ -107,4 +107,16 @@ if(pn&&M){
 /* ---------- mascotas del cierre ---------- */
 if(M)$$(".final .trio [data-m]").forEach(function(el,i){var m=new M.Mascot(el,el.dataset.m,+el.dataset.l);
   if(!reduce)setInterval(function(){m.hop(18,450)},3200+i*700)});
+
+/* ---------- niveles de la isla (v2) ---------- */
+(function(){var w=document.querySelector(".lv");if(!w)return;
+  var bs=[].slice.call(w.querySelectorAll(".lvb")),im=[].slice.call(w.querySelectorAll(".lvp img")),ds=[].slice.call(w.querySelectorAll(".lvd p")),cur=0,auto=true,vis=false,tm;
+  function go(i,run){cur=i;bs.forEach(function(b,k){b.classList.toggle("on",k==i);b.classList.remove("run")});
+    im.forEach(function(x,k){x.classList.toggle("on",k==i)});ds.forEach(function(x,k){x.classList.toggle("on",k==i)});
+    if(run){void bs[i].offsetWidth;bs[i].classList.add("run")}}
+  function tick(){clearTimeout(tm);if(!auto)return;if(vis){go((cur+1)%bs.length,true)}tm=setTimeout(tick,3600)}
+  bs.forEach(function(b,k){b.addEventListener("click",function(){auto=false;clearTimeout(tm);go(k,false)})});
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis&&auto&&!rm){vis=true;go(cur,true);clearTimeout(tm);tm=setTimeout(tick,3600)}vis=v},{threshold:.35}).observe(w);
+})();
 })();
