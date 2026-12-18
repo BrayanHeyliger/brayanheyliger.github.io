@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es" class="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoreLater · Guarda hoy, disfrútalo después</title>
+<meta name="description" content="MoreLater guarda las recetas, videos, lugares y enlaces que ves en TikTok, Instagram o Safari, y te los trae en el momento justo. Con Nuez, la ardilla.">
+<meta name="theme-color" content="#FAF5EC">
+<meta property="og:title" content="MoreLater · Guarda hoy, disfrútalo después">
+<meta property="og:description" content="Guarda recetas, videos y lugares, y Nuez te los trae en el momento justo.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Nunito"; src: url(../arybite/fonts/nunito-latin-400-normal.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(../arybite/fonts/nunito-latin-600-normal.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(../arybite/fonts/nunito-latin-700-normal.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(../arybite/fonts/nunito-latin-800-normal.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../arybite/fonts/caveat-latin-700-normal.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --bg: #FAF5EC; --card: #FFFDF8; --line: #D9CDBB; --ink: #3A2F29; --ink2: #70655B;
+  --terra: #DD6539; --terra2: #A9492A; --terra-bg: #FBE6DA; --leaf: #587050; --leaf-bg: #E6EEDD; --cream: #F8E8CE;
+  --hand: "Caveat", "Bradley Hand", cursive; --ui: "Nunito", -apple-system, system-ui, sans-serif;
+  --r: 22px 26px 21px 25px / 25px 21px 26px 22px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html.es .en, html.en .es { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--terra2); }
+img { display: block; max-width: 100%; height: auto; }
+.hand { font-family: var(--hand); font-weight: 700; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.navr { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 16px; }
+.navr a { color: var(--ink); text-decoration: none; }
+.lang { border: 2px solid var(--ink); background: none; border-radius: 999px; padding: 3px 12px; font: 800 14px var(--ui); color: var(--ink); cursor: pointer; }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+.kicker { display: inline-block; background: var(--terra-bg); color: var(--terra2); font-weight: 800; font-size: 14px; padding: 5px 14px; border-radius: 999px; }
+h1 { font-size: clamp(40px, 6vw, 66px); line-height: 1.02; margin: 16px 0 14px; letter-spacing: -.5px; }
+h1 .t { color: var(--terra); }
+.lead { font-size: 20px; color: var(--ink2); max-width: 520px; margin: 0 0 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--terra); color: #fff; text-decoration: none; font-weight: 800; padding: 14px 24px; border-radius: 999px; border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.soon { display: block; margin-top: 12px; font-family: var(--hand); font-size: 24px; color: var(--ink2); }
+.vis { position: relative; justify-self: center; }
+.phone { width: 290px; border: 3px solid var(--ink); border-radius: 44px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(58,47,41,.18); }
+.vis .nuez { position: absolute; width: 130px; right: -70px; bottom: -14px; }
+.note { position: absolute; left: -90px; top: 60px; background: #FCEFB4; border: 2px solid var(--ink); border-radius: var(--r); padding: 6px 14px; font-family: var(--hand); font-size: 24px; transform: rotate(-5deg); }
+
+section.block { padding: 60px 0; }
+.sec-h { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+.sec-h h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin: 6px 0 10px; }
+.sec-h p { color: var(--ink2); margin: 0; }
+.sec-h .hand { font-size: 26px; color: var(--terra); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { background: var(--card); border: 2.5px solid var(--ink); border-radius: var(--r); padding: 22px; }
+.card h3 { margin: 10px 0 6px; font-size: 21px; }
+.card p { margin: 0; color: var(--ink2); font-size: 16px; }
+.ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--terra-bg); color: var(--terra2); font-size: 24px; }
+.ico.g { background: var(--leaf-bg); color: var(--leaf); }
+.ico.c { background: var(--cream); color: var(--terra2); }
+
+.shots { display: flex; gap: 22px; overflow-x: auto; padding: 8px 4px 22px; scroll-snap-type: x mandatory; }
+.shot { flex: 0 0 230px; scroll-snap-align: start; }
+.shot .phone { width: 230px; border-radius: 36px; }
+.shot p { text-align: center; font-weight: 700; font-size: 16px; margin: 12px 0 0; }
+
+.moments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.moment { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px; }
+.moment b { display: block; font-size: 17px; margin-bottom: 4px; }
+.moment span { font-size: 15px; color: var(--ink2); }
+
+.pro { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; background: var(--cream); border: 2.5px solid var(--ink); border-radius: var(--r); padding: 30px 34px; }
+.pro .nz { width: 150px; }
+.pro h2 { margin: 0 0 8px; font-size: 32px; }
+.pro ul { margin: 10px 0 0; padding-left: 20px; }
+.pro li { margin: 3px 0; }
+
+.help { max-width: 760px; margin: 0 auto; }
+details { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px 20px; margin-bottom: 12px; }
+summary { font-weight: 800; cursor: pointer; }
+details p { color: var(--ink2); margin: 8px 0 2px; font-size: 16px; }
+.mail { text-align: center; margin-top: 26px; }
+
+footer { border-top: 2px solid var(--line); margin-top: 40px; padding: 26px 0 40px; font-size: 15px; color: var(--ink2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; }
+footer a { color: var(--ink2); font-weight: 700; }
+
+
+/* movimiento */
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-3deg); } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
+@keyframes wob { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(-1deg) scale(1.04); } }
+@keyframes wave { 0%,60%,100% { transform: rotate(0); } 70% { transform: rotate(-8deg); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-4deg); } }
+.vis .phone { animation: floaty 6s ease-in-out infinite; }
+.note { animation: wob 4s ease-in-out infinite; }
+.btn { transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.card, .moment, .shot .phone { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.card:hover, .moment:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 10px 0 rgba(58,47,41,.12); }
+.shot .phone:hover { transform: translateY(-6px) rotate(1.5deg); }
+.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* demo interactivo */
+.demo { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; background: var(--terra-bg); border: 2.5px solid var(--ink); border-radius: var(--r); padding: 36px 40px; }
+.stage { position: relative; width: 300px; }
+.stage .phone { width: 300px; position: relative; }
+.stage .scr { position: relative; aspect-ratio: 590 / 1281; cursor: pointer; }
+.stage .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.stage .scr img.on { opacity: 1; transform: none; }
+.hot { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 0; padding: 0; background: rgba(221,101,57,.35); cursor: pointer; z-index: 3; transition: left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1); }
+.hot::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--terra); border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.hot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--terra); animation: ping 1.6s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.tip { position: absolute; z-index: 4; width: 220px; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.4; font-weight: 700; padding: 10px 14px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transition: opacity .3s, transform .3s; pointer-events: none; }
+.tip.hide { opacity: 0; transform: translateY(6px); }
+.tip::after { content: ""; position: absolute; left: var(--ax, 50%); width: 12px; height: 12px; background: var(--ink); transform: translateX(-50%) rotate(45deg); }
+.tip.up::after { bottom: -6px; } .tip.dn::after { top: -6px; }
+.steps { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+.steps button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; font: 700 16px var(--ui); color: var(--ink2); cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+.steps button b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--terra2); font-size: 15px; }
+.steps button.on { border-color: var(--ink); color: var(--ink); transform: translateX(6px); box-shadow: 0 3px 0 var(--ink); }
+.steps button.on b { background: var(--terra); color: #fff; }
+.bar { height: 8px; border-radius: 99px; background: rgba(58,47,41,.12); overflow: hidden; margin-bottom: 16px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--terra); border-radius: 99px; transition: width .5s ease; }
+.ctl { display: flex; gap: 10px; flex-wrap: wrap; }
+.ctl button { font: 800 15px var(--ui); padding: 10px 18px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; min-height: 44px; }
+.ctl .nx { background: var(--terra); color: #fff; box-shadow: 0 3px 0 var(--ink); }
+.ctl button:focus-visible, .steps button:focus-visible, .hot:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .demo { grid-template-columns: 1fr; padding: 24px 18px; gap: 24px; justify-items: center; }
+  .demo .side { width: 100%; }
+  .stage, .stage .phone { width: min(280px, 78vw); }
+  .tip { width: 190px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .lead { margin-left: auto; margin-right: auto; }
+  .note { left: -30px; }
+  .vis .nuez { right: -40px; width: 100px; }
+  .grid { grid-template-columns: 1fr; }
+  .moments { grid-template-columns: 1fr 1fr; }
+  .pro { grid-template-columns: 1fr; text-align: center; }
+  .pro .nz { margin: 0 auto; }
+  .pro ul { text-align: left; display: inline-block; }
+  .navr .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="img/icon-512.png" alt="" width="40" height="40">MoreLater</a>
+  <div class="navr">
+    <a class="hide-sm" href="#que"><span class="es">Qué hace</span><span class="en">Features</span></a>
+    <a href="#ayuda"><span class="es">Ayuda</span><span class="en">Help</span></a>
+    <a href="privacy.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+    <button class="lang" type="button" id="lang"><span class="es">EN</span><span class="en">ES</span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="kicker"><span class="es">Para iPhone · gratis para empezar</span><span class="en">For iPhone · free to start</span></span>
+    <h1><span class="es">Guarda hoy, <span class="t">disfrútalo después.</span></span><span class="en">Save it today, <span class="t">enjoy it later.</span></span></h1>
+    <p class="lead"><span class="es">Las recetas, videos, lugares y enlaces que ves en TikTok, Instagram o Safari se quedan en MoreLater. Nuez, la ardilla, te los trae en el momento justo: a la hora de cocinar, cuando pasas cerca o cuando tienes un rato.</span><span class="en">The recipes, videos, places and links you find on TikTok, Instagram or Safari stay in MoreLater. Nuez the squirrel brings them back at the right moment: at dinner time, when you walk by, or when you have a free minute.</span></p>
+    <a class="btn" href="#demo"><span class="es">Ver cómo funciona</span><span class="en">See how it works</span></a>
+    <span class="soon"><span class="es">muy pronto en el App Store</span><span class="en">coming soon to the App Store</span></span>
+  </div>
+  <div class="vis">
+    <div class="phone"><img src="img/hoy.jpg" alt="Pantalla Hoy de MoreLater" width="590" height="1281"></div>
+    <div class="note"><span class="es">¡hola! soy Nuez</span><span class="en">hi! I'm Nuez</span></div>
+    <div class="nuez nz" data-mood="wave"><img src="img/nuez-saluda.png" alt="" width="300" height="342"></div>
+  </div>
+</header>
+
+<section class="block" id="que">
+  <div class="sec-h rv">
+    <span class="hand"><span class="es">se acabó el «luego lo busco»</span><span class="en">no more "I'll find it later"</span></span>
+    <h2><span class="es">Guardar es fácil. Volver a verlo, también.</span><span class="en">Saving is easy. Coming back to it is too.</span></h2>
+  </div>
+  <div class="grid">
+    <div class="card rv rv" style="--d:90ms"><div class="ico">↗</div><h3><span class="es">Guarda desde cualquier app</span><span class="en">Save from any app</span></h3><p><span class="es">En TikTok, Instagram o Safari toca Compartir y elige MoreLater. También puedes pegar un enlace, escribir una idea o guardar una captura.</span><span class="en">In TikTok, Instagram or Safari tap Share and pick MoreLater. You can also paste a link, jot an idea or save a screenshot.</span></p></div>
+    <div class="card rv rv" style="--d:180ms"><div class="ico g">⏰</div><h3><span class="es">En el momento justo</span><span class="en">At the right moment</span></h3><p><span class="es">Elige cuándo quieres verlo: a una hora, cuando pases cerca de un lugar, cuando tengas un rato libre o cuando veas a alguien.</span><span class="en">Pick when you want it: at a time, when you pass a place, when you have a free moment, or when you see someone.</span></p></div>
+    <div class="card rv rv" style="--d:270ms"><div class="ico c">🫙</div><h3><span class="es">Una despensa que se ordena sola</span><span class="en">A pantry that sorts itself</span></h3><p><span class="es">Todo va a frascos: recetas, videos, lugares, compras y artículos. Busca como hablas, por ejemplo «esa pasta de TikTok».</span><span class="en">Everything goes into jars: recipes, videos, places, shopping and articles. Search the way you talk, like "that TikTok pasta".</span></p></div>
+  </div>
+</section>
+
+
+<section class="block" id="demo">
+  <div class="sec-h rv">
+    <span class="hand"><span class="es">pruébalo aquí mismo</span><span class="en">try it right here</span></span>
+    <h2><span class="es">Cómo se usa, en 6 toques</span><span class="en">How it works, in 6 taps</span></h2>
+    <p><span class="es">Toca el punto naranja o los pasos para avanzar.</span><span class="en">Tap the orange dot or the steps to move on.</span></p>
+  </div>
+  <div class="demo rv">
+    <div class="stage">
+      <div class="phone"><div class="scr" id="scr"></div></div>
+      <button class="hot" id="hot" type="button" aria-label="Siguiente paso"></button>
+      <div class="tip hide" id="tip" role="status" aria-live="polite"></div>
+    </div>
+    <div class="side">
+      <div class="bar"><i id="bar"></i></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="ctl">
+        <button type="button" id="prev"><span class="es">Anterior</span><span class="en">Back</span></button>
+        <button type="button" class="nx" id="next"><span class="es">Siguiente</span><span class="en">Next</span></button>
+        <button type="button" id="play"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="sec-h rv">
+    <h2><span class="es">Así se ve</span><span class="en">Take a look</span></h2>
+    <p><span class="es">Pantallas reales de la app.</span><span class="en">Real screens from the app.</span></p>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="phone"><img src="img/hoy.jpg" alt="" width="590" height="1281" loading="lazy"></div><p><span class="es">Tu nuez de hoy</span><span class="en">Today's pick</span></p></div>
+    <div class="shot"><div class="phone"><img src="img/receta.jpg" alt="" width="590" height="1281" loading="lazy"></div><p><span class="es">Tu receta, lista para cocinar</span><span class="en">Your recipe, ready to cook</span></p></div>
+    <div class="shot"><div class="phone"><img src="img/despensa.jpg" alt="" width="590" height="1281" loading="lazy"></div><p><span class="es">La despensa</span><span class="en">The pantry</span></p></div>
+    <div class="shot"><div class="phone"><img src="img/lugar.jpg" alt="" width="590" height="1281" loading="lazy"></div><p><span class="es">Lugares que guardaste</span><span class="en">Places you saved</span></p></div>
+    <div class="shot"><div class="phone"><img src="img/frasco.jpg" alt="" width="590" height="1281" loading="lazy"></div><p><span class="es">Un frasco para cada cosa</span><span class="en">A jar for everything</span></p></div>
+    <div class="shot"><div class="phone"><img src="img/compartir.jpg" alt="" width="590" height="1277" loading="lazy"></div><p><span class="es">Guardar desde Compartir</span><span class="en">Save from Share</span></p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="sec-h rv">
+    <h2><span class="es">¿Cuándo te lo traigo?</span><span class="en">When should I bring it back?</span></h2>
+    <p><span class="es">Tú eliges el momento. Nuez se acuerda por ti.</span><span class="en">You pick the moment. Nuez remembers for you.</span></p>
+  </div>
+  <div class="moments">
+    <div class="moment rv rv" style="--d:0ms"><b><span class="es">A la hora que toca</span><span class="en">At the right time</span></b><span><span class="es">La receta antes de la cena, el plan el viernes.</span><span class="en">The recipe before dinner, the plan on Friday.</span></span></div>
+    <div class="moment rv rv" style="--d:90ms"><b><span class="es">Cuando esté cerca</span><span class="en">When I'm nearby</span></b><span><span class="es">El café que guardaste, cuando pasas por ahí.</span><span class="en">That café you saved, when you walk by.</span></span></div>
+    <div class="moment rv rv" style="--d:180ms"><b><span class="es">Cuando tenga un rato</span><span class="en">When I have a moment</span></b><span><span class="es">Un hueco libre en tu calendario.</span><span class="en">A free gap in your calendar.</span></span></div>
+    <div class="moment rv rv" style="--d:270ms"><b><span class="es">Con alguien</span><span class="en">With someone</span></b><span><span class="es">Antes de tu próxima cita con esa persona.</span><span class="en">Before your next event with that person.</span></span></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="pro rv">
+    <div class="nz" data-mood="cheer"><img src="img/nuez-brazos.png" alt="" width="300" height="342" loading="lazy"></div>
+    <div>
+      <h2>MoreLater Pro</h2>
+      <p><span class="es">La app se baja gratis y la puedes usar sin pagar. Pro es un solo pago, para siempre, sin suscripción.</span><span class="en">The app is free to download and use. Pro is a one-time purchase, yours for life, no subscription.</span></p>
+      <ul>
+        <li><span class="es">Guardados y frascos sin límite</span><span class="en">Unlimited saves and jars</span></li>
+        <li><span class="es">Avisos cerca de hasta 20 lugares</span><span class="en">Nearby alerts for up to 20 places</span></li>
+        <li><span class="es">Avisos cuando tengas un rato o veas a alguien</span><span class="en">Alerts when you have a moment or see someone</span></li>
+        <li><span class="es">Sincroniza con tu iCloud</span><span class="en">Syncs with your iCloud</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ayuda">
+  <div class="sec-h rv">
+    <h2><span class="es">Ayuda</span><span class="en">Help</span></h2>
+    <p><span class="es">Las preguntas que más nos hacen.</span><span class="en">The questions we hear most.</span></p>
+  </div>
+  <div class="help rv">
+    <details><summary><span class="es">¿Cómo guardo algo?</span><span class="en">How do I save something?</span></summary><p><span class="es">Desde TikTok, Instagram, Safari u otra app, toca Compartir y elige MoreLater. Si no la ves, desliza la fila de apps hasta «Más» y búscala ahí. Dentro de MoreLater también puedes tocar + y pegar un enlace, escribir una idea o elegir una foto.</span><span class="en">From TikTok, Instagram, Safari or any app, tap Share and pick MoreLater. If you don't see it, scroll the app row to More and find it there. Inside MoreLater you can also tap + to paste a link, write an idea or pick a photo.</span></p></details>
+    <details open><summary><span class="es">¿Cómo pongo MoreLater en Favoritos al compartir?</span><span class="en">How do I put MoreLater in my share Favorites?</span></summary><p><span class="es">Así sale primero cada vez que compartas, sin buscarla en la lista. En la hoja de Compartir, desliza la fila de apps hasta «Más», toca «Editar» y luego el + verde junto a MoreLater. Listo: queda en Favoritos. iPhone no deja que una app se ponga ahí sola, por eso es un paso tuyo de 10 segundos. En la app lo tienes en el recorrido inicial y en Ajustes › Ponme en Favoritos.</span><span class="en">That way it shows up first every time you share, with no searching. In the Share sheet, scroll the app row to More, tap Edit, then the green + next to MoreLater. Done: it's in your Favorites. iPhone doesn't let an app add itself there, so it's a 10-second step for you. In the app you'll find it in the welcome tour and in Settings › Put me in Favorites.</span></p></details>
+    <details><summary><span class="es">¿Por qué no me llegó un aviso «cerca»?</span><span class="en">Why didn't a "nearby" alert arrive?</span></summary><p><span class="es">Revisa que MoreLater tenga permiso de ubicación y de notificaciones en Ajustes del iPhone. El aviso llega cuando llegas cerca del lugar. La versión gratis vigila 1 lugar a la vez y Pro hasta 20.</span><span class="en">Check that MoreLater has location and notification permission in iPhone Settings. The alert arrives when you get close to the place. The free version watches 1 place at a time and Pro up to 20.</span></p></details>
+    <details><summary><span class="es">¿Cómo funciona «cuando tenga un rato»?</span><span class="en">How does "when I have a moment" work?</span></summary><p><span class="es">Con tu permiso, MoreLater mira tu calendario dentro del iPhone y te avisa en el siguiente hueco libre. Tu calendario no sale de tu iPhone.</span><span class="en">With your permission, MoreLater reads your calendar on your iPhone and reminds you at the next free gap. Your calendar never leaves your iPhone.</span></p></details>
+    <details><summary><span class="es">Compré Pro en otro iPhone</span><span class="en">I bought Pro on another iPhone</span></summary><p><span class="es">Abre Ajustes en MoreLater, toca Pasar a Pro y luego Restaurar compra, con la misma cuenta de Apple con la que compraste.</span><span class="en">Open Settings in MoreLater, tap Go Pro, then Restore purchase, using the same Apple Account you bought it with.</span></p></details>
+    <details><summary><span class="es">¿Se pierde lo que guardé si cambio de iPhone?</span><span class="en">Will I lose my saves if I change iPhones?</span></summary><p><span class="es">Con Pro, todo se sincroniza con tu iCloud. Sin Pro, puedes exportar una copia desde Ajustes › Exportar antes de cambiar.</span><span class="en">With Pro, everything syncs with your iCloud. Without Pro, you can export a copy from Settings › Export before you switch.</span></p></details>
+    <p class="mail"><span class="es">¿Algo no funciona o tienes una idea? Escríbeme a</span><span class="en">Something not working, or an idea? Email</span> <a href="mailto:heyligermedia@gmail.com">heyligermedia@gmail.com</a></p>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <span>MoreLater · <span class="es">de</span><span class="en">by</span> <a href="../">HeyligerMedia</a></span>
+  <span><a href="privacy.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a> · <a href="#ayuda"><span class="es">Ayuda</span><span class="en">Help</span></a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener"><span class="es">Términos de uso</span><span class="en">Terms of use</span></a></span>
+</div></footer>
+<script src="nuez.js" defer></script>
+
+<script>
+(function () {
+  var h = document.documentElement;
+  function lang() { return h.classList.contains("en") ? "en" : "es"; }
+  function set(l) { h.classList.remove("es", "en"); h.classList.add(l); h.lang = l; render(); }
+  var q = new URLSearchParams(location.search).get("lang"), saved = null;
+  try { saved = localStorage.getItem("ml-lang"); } catch (e) {}
+  var l0 = q || saved || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
+  h.classList.add("js");
+
+  var S = [
+    { img: "img/compartir.jpg", x: .50, y: .735,
+      es: ["Guarda desde cualquier app", "En TikTok, Instagram o Safari toca Compartir y elige MoreLater."],
+      en: ["Save from any app", "In TikTok, Instagram or Safari tap Share and pick MoreLater."] },
+    { img: "img/demo-guardar.jpg", x: .16, y: .685,
+      es: ["Nuez adivina el frasco", "Tú eliges cuándo te lo trae: cerca de un lugar, en un rato libre o con alguien."],
+      en: ["Nuez guesses the jar", "You pick when it comes back: near a place, in a free moment or with someone."] },
+    { img: "img/demo-hoy.jpg", x: .89, y: .82,
+      es: ["Tus nueces del día", "Cada día Nuez te trae unas pocas cosas. Toca ¡verla! o desliza la tarjeta."],
+      en: ["Today's picks", "Each day Nuez brings a few things. Tap See it! or swipe the card."] },
+    { img: "img/demo-receta.jpg", x: .73, y: .61,
+      es: ["Úsala y decide", "Ábrela en TikTok, marca los ingredientes o toca ¿Cuándo? para verla otro día."],
+      en: ["Use it, then decide", "Open it in TikTok, tick the ingredients, or tap When? to see it another day."] },
+    { img: "img/demo-lugar.jpg", x: .50, y: .71,
+      es: ["Avisos cerca", "Guarda un café o un mirador y Nuez te avisa cuando pases cerca."],
+      en: ["Nearby alerts", "Save a café or a viewpoint and Nuez lets you know when you walk by."] },
+    { img: "img/demo-despensa.jpg", x: .27, y: .25,
+      es: ["Todo en su frasco", "Recetas, videos, compras y lugares quedan ordenados en tu despensa."],
+      en: ["Everything in its jar", "Recipes, videos, shopping and places stay sorted in your pantry."] }
+  ];
+  var scr = document.getElementById("scr"), hot = document.getElementById("hot"), tip = document.getElementById("tip"),
+      ol = document.getElementById("steps"), bar = document.getElementById("bar"), play = document.getElementById("play"),
+      i = 0, timer = null, auto = true, imgs = [];
+  if (!scr) { set(l0 === "en" ? "en" : "es"); return; }
+  S.forEach(function (s, k) {
+    var im = document.createElement("img"); im.src = s.img; im.alt = ""; im.width = 590; im.height = 1281;
+    scr.appendChild(im); imgs.push(im);
+    var li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b"), sp = document.createElement("span");
+    b.type = "button"; n.textContent = k + 1; b.appendChild(n); b.appendChild(sp); li.appendChild(b); ol.appendChild(li);
+    b.addEventListener("click", function () { stop(); go(k); });
+  });
+  function place() {
+    var s = S[i], w = scr.clientWidth, hh = scr.clientHeight, off = scr.offsetLeft + scr.parentNode.offsetLeft + scr.parentNode.clientLeft, offT = scr.offsetTop + scr.parentNode.offsetTop + scr.parentNode.clientTop;
+    var px = off + s.x * w, py = offT + s.y * hh;
+    hot.style.left = px + "px"; hot.style.top = py + "px";
+    var tw = tip.offsetWidth, th = tip.offsetHeight, stageW = scr.parentNode.parentNode.clientWidth;
+    var left = Math.max(-10, Math.min(stageW - tw + 10, px - tw / 2));
+    tip.style.left = left + "px";
+    tip.style.setProperty("--ax", Math.max(14, Math.min(tw - 14, px - left)) + "px");
+    var up = s.y > .45;
+    tip.className = "tip " + (up ? "up" : "dn");
+    tip.style.top = (up ? py - th - 34 : py + 34) + "px";
+  }
+  function render() {
+    var L = lang();
+    S.forEach(function (s, k) { ol.children[k].querySelector("span").textContent = s[L][0]; });
+    if (scr) show();
+    play.textContent = auto ? (L === "es" ? "Pausa" : "Pause") : (L === "es" ? "Reproducir" : "Play");
+    hot.setAttribute("aria-label", L === "es" ? "Siguiente paso" : "Next step");
+  }
+  function show() {
+    var s = S[i], L = lang();
+    imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
+    [].forEach.call(ol.querySelectorAll("button"), function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-current", k === i ? "step" : "false"); });
+    bar.style.width = ((i + 1) / S.length * 100) + "%";
+    tip.classList.add("hide");
+    tip.innerHTML = "";
+    var t1 = document.createElement("div"), t2 = document.createElement("div");
+    t1.style.cssText = "font-size:17px;margin-bottom:2px;color:#FCD9C6"; t1.textContent = s[L][0]; t2.textContent = s[L][1];
+    tip.appendChild(t1); tip.appendChild(t2);
+    requestAnimationFrame(function () { place(); setTimeout(function () { tip.classList.remove("hide"); }, 180); });
+  }
+  function go(k) { i = (k + S.length) % S.length; show(); }
+  function stop() { auto = false; clearInterval(timer); render(); }
+  function start() { auto = true; clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 5000); render(); }
+  hot.addEventListener("click", function () { stop(); go(i + 1); });
+  scr.addEventListener("click", function () { stop(); go(i + 1); });
+  document.getElementById("next").addEventListener("click", function () { stop(); go(i + 1); });
+  document.getElementById("prev").addEventListener("click", function () { stop(); go(i - 1); });
+  play.addEventListener("click", function () { auto ? stop() : start(); });
+  document.addEventListener("keydown", function (e) {
+    var r = scr.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === "ArrowRight") { stop(); go(i + 1); } if (e.key === "ArrowLeft") { stop(); go(i - 1); }
+  });
+  new ResizeObserver(function () { place(); }).observe(scr);
+  imgs[0].addEventListener("load", place);
+
+  set(l0 === "en" ? "en" : "es");
+  document.getElementById("lang").onclick = function () {
+    var n = lang() === "es" ? "en" : "es"; set(n);
+    try { localStorage.setItem("ml-lang", n); } catch (e) {}
+  };
+
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+    var started = false;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started && auto) { started = true; start(); } }, { threshold: .4 }).observe(scr);
+  } else { els.forEach(function (e) { e.classList.add("in"); }); auto = false; render(); }
+})();
+</script>
+</body>
+</html>
