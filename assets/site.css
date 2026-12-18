@@ -218,3 +218,5 @@ main{max-width:1240px;margin:0 auto;padding:0 24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .h1,.h4,.h5{z-index:1}.h0,.h2,.h3{z-index:2}
+.dock .d-morelater em{background:#DD6539;color:#fff}
+.a-morelater{--c1:#587050;--c2:#A9492A;--tint:linear-gradient(160deg,#FBE6DA,#FAF5EC 65%,#F8E8CE);--btn:#DD6539}
