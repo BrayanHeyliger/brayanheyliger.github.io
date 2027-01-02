@@ -131,7 +131,14 @@ section{position:relative}
 .end h2{font-size:clamp(36px,6cqw,60px)}
 .end .lead{margin:14px auto 0}
 .end .cta{justify-content:center;animation:none}
-.soon{margin-top:18px;font-size:15px;color:#eafaff}
+.store{gap:12px;padding:0 26px 0 22px;text-align:left}
+.store span{display:flex;flex-direction:column;line-height:1.05}
+.store small{font-size:12px;font-weight:700;opacity:.85}
+.store b{font-size:19px}
+.store[aria-disabled=true]{cursor:default}
+.watch{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-weight:800;color:#fff;text-decoration:none;text-shadow:0 1px 8px rgba(11,27,69,.6);animation:rise .9s .6s both cubic-bezier(.2,.8,.2,1)}
+.watch svg{width:16px;height:16px}
+.watch:hover{text-decoration:underline}
 .end .lead{color:#eafaff}
 footer{background:var(--deep);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px;color:#a9bddb}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
@@ -168,6 +175,7 @@ footer a:hover{color:#fff}
  .tag{margin-top:6px;font-size:19px}.sub{display:none}
  .cta{margin-top:16px}.cta .btn{min-height:48px;font-size:17px}
  .note{margin-top:10px}
+ .watch{display:none}
  .wave{height:48px}
  .shots{height:calc(var(--h) * 0.8);right:max(3cqw,env(safe-area-inset-right) + 8px);top:54%}
 }
@@ -182,6 +190,7 @@ footer a:hover{color:#fff}
  .cta{justify-content:center}
  .cta .btn{flex:0 1 auto;width:min(100%,340px)}
  .note{justify-content:center}
+ .watch{display:flex;justify-content:center;width:100%}
 }}
 @container page (max-width:640px){.hero-in{max-width:none}}
 @media (prefers-reduced-motion:reduce){
@@ -219,9 +228,13 @@ footer a:hover{color:#fff}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
           Jugar gratis
         </a>
-        <a class="btn glass" href="#trailer">Ver tráiler</a>
+        <a class="btn glass store" href="https://apps.apple.com/app/id6852590045" aria-disabled="true" data-store>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>
+          <span><small data-store-top>Muy pronto en el</small><b>App Store</b></span>
+        </a>
       </div>
-      <p class="note"><span>Gratis</span><span>Sin descargar nada</span><span>En el teléfono, ponlo de lado</span></p>
+      <p class="note"><span>Gratis</span><span>Se juega en el navegador</span><span>En el teléfono, ponlo de lado</span></p>
+      <a class="watch" href="#trailer">Ver tráiler <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
   <div class="wave" aria-hidden="true">
@@ -281,8 +294,11 @@ footer a:hover{color:#fff}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
         Jugar gratis
       </a>
+      <a class="btn glass store" href="https://apps.apple.com/app/id6852590045" aria-disabled="true" data-store>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>
+        <span><small data-store-top>Muy pronto en el</small><b>App Store</b></span>
+      </a>
     </div>
-    <p class="soon reveal">Muy pronto en el App Store para iPhone.</p>
   </div>
   <div class="wave" aria-hidden="true">
     <svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#16407a" d="M0 50 Q180 20 360 50 T720 50 T1080 50 T1440 50 T1800 50 T2160 50 T2520 50 T2880 50 V90 H0Z"/></svg>
@@ -349,6 +365,18 @@ footer a:hover{color:#fff}
     bar.querySelectorAll('a').forEach(a => a.tabIndex = on ? 0 : -1);
   }, {threshold: .12});
   heroObs.observe(document.getElementById('inicio'));
+
+  /* El botón del App Store dice "Muy pronto" hasta que Apple publica la app; entonces cambia solo a "Descárgalo en el App Store". */
+  const stores = document.querySelectorAll('[data-store]');
+  stores.forEach(a => a.addEventListener('click', e => { if (a.getAttribute('aria-disabled') === 'true') e.preventDefault(); }));
+  window.__wrStore = r => {
+    const app = r && r.results && r.results[0];
+    if (!app || !/^https:\/\/apps\.apple\.com\//.test(app.trackViewUrl || '')) return;
+    stores.forEach(a => { a.href = app.trackViewUrl.split('?')[0]; a.removeAttribute('aria-disabled'); a.querySelector('[data-store-top]').textContent = 'Descárgalo en el'; });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://itunes.apple.com/lookup?id=6852590045&country=us&callback=__wrStore';
+  s.async = true; document.body.appendChild(s);
 
   const vid = document.getElementById('vid'), box = document.getElementById('video');
   document.getElementById('vplay').addEventListener('click', () => {
