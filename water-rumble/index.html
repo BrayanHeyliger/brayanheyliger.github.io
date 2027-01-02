@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Water Rumble</title>
+<meta name="description" content="Water Rumble: guerra de agua 4 contra 4 en la playa. Juega gratis en tu navegador.">
+<link rel="canonical" href="https://brayanheyliger.github.io/water-rumble/">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Water Rumble: guerra de agua 4 contra 4">
+<meta property="og:description" content="Elige tu surfista y moja al otro equipo en la playa. Juega gratis en tu navegador.">
+<meta property="og:url" content="https://brayanheyliger.github.io/water-rumble/">
+<meta property="og:image" content="https://brayanheyliger.github.io/water-rumble/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7fd3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sea:#eaf8fc;--deep:#0b1b45;--pool:#2bb6d9;--teal:#12a7c9;--coral:#ff6b5e;--gold:#ffc91c;--ink:#0b1b45;--soft:#3c5578;--mut:#5d7797;--navyglass:rgba(11,27,69,.55);--pad:max(20px,env(safe-area-inset-left));--max:1180px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 Nunito,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* botones: cápsulas, cristal claro sobre fotos, coral para la acción principal */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;font:800 19px/1 Nunito,system-ui,sans-serif;text-decoration:none;color:#fff;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.3,1.3),box-shadow .2s,background .2s;position:relative;isolation:isolate}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.play{background:linear-gradient(180deg,#ff8a70,#ff5b55);box-shadow:0 10px 28px rgba(255,91,85,.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(150,20,40,.25)}
+.play::after{content:"";position:absolute;inset:3px 14px auto;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.play:hover{box-shadow:0 14px 34px rgba(255,91,85,.55),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(150,20,40,.25)}
+.glass{color:#fff;background:var(--navyglass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18),0 8px 24px rgba(0,20,40,.25)}
+.glass:hover{background:rgba(11,27,69,.68)}
+@media (prefers-reduced-transparency:reduce){.glass{background:#1b2d5e}}
+
+/* barra de arriba: aparece al bajar */
+.bar{position:fixed;inset:0 0 auto;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 1px 0 rgba(11,27,69,.08)}
+.bar.on{transform:none}
+.bar a:first-child{display:flex;align-items:center;min-height:44px}.bar img{height:40px;width:auto}
+.bar .btn{min-height:44px;padding:0 22px;font-size:16px}
+
+/* portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#8fd8f0;color:#fff}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:60% 50%;animation:drift 26s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translateX(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,27,69,.55) 0%,rgba(11,27,69,.22) 42%,rgba(11,27,69,0) 64%),linear-gradient(0deg,rgba(43,182,217,.55) 0%,rgba(43,182,217,0) 26%)}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-top:calc(env(safe-area-inset-top) + 40px);padding-bottom:120px}
+.hero-in{max-width:520px}
+@media (max-width:1060px) and (orientation:landscape){.hero-in{max-width:48%}}
+.logo{width:min(440px,78vw);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:rise .9s .1s both cubic-bezier(.2,.8,.2,1)}
+.tag{margin-top:14px;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.25;color:#fff;text-shadow:0 2px 12px rgba(11,27,69,.55);animation:rise .9s .25s both cubic-bezier(.2,.8,.2,1)}
+.sub{margin-top:10px;color:#fff;text-shadow:0 1px 10px rgba(11,27,69,.6);max-width:440px;animation:rise .9s .35s both cubic-bezier(.2,.8,.2,1)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;animation:rise .9s .45s both cubic-bezier(.2,.8,.2,1)}
+.note{margin-top:16px;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(11,27,69,.6);display:flex;flex-wrap:wrap;gap:6px 16px;animation:rise .9s .55s both cubic-bezier(.2,.8,.2,1)}
+.note span{display:inline-flex;align-items:center;gap:6px}
+.note span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* capturas reales a la derecha, nítidas sobre el fondo desenfocado */
+.shots{position:absolute;z-index:2;right:max(4vw,var(--pad));top:50%;height:min(74vh,660px);aspect-ratio:1.08;transform:translateY(-50%);pointer-events:none}
+.shots img{position:absolute;top:0;height:100%;width:auto;border-radius:clamp(18px,2.4vh,30px);box-shadow:0 30px 60px rgba(0,12,30,.5),0 0 0 1px rgba(255,255,255,.18);animation:float 7s ease-in-out infinite}
+.shots .s1{left:0;transform:rotate(-6deg);animation-name:float1}
+.shots .s2{right:0;top:7%;transform:rotate(5deg);animation-name:float2;animation-delay:-3.5s}
+@keyframes float1{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+@keyframes float2{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(4deg) translateY(-14px)}}
+/* burbujas */
+.bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(255,255,255,.12) 45%,rgba(120,220,255,.08) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);animation:up linear infinite}
+@keyframes up{to{transform:translate3d(var(--x,20px),-115svh,0)}}
+
+/* línea de agua entre secciones */
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:90px;z-index:4;pointer-events:none}
+.wave svg{position:absolute;bottom:0;width:200%;height:100%}
+.wave .w1{animation:slide 14s linear infinite;opacity:.55}
+.wave .w2{animation:slide 9s linear infinite reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* secciones */
+section{position:relative}
+.band{padding:88px 0}
+.lead{margin-top:14px;font-size:clamp(17px,1.8vw,20px);color:var(--soft);max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.fact{padding:22px 20px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(18,120,170,.12)}
+.fact b{display:block;font:800 clamp(34px,4.4vw,48px)/1 "Baloo 2",system-ui,sans-serif;color:var(--coral)}
+.fact:nth-child(2) b{color:var(--teal)}.fact:nth-child(3) b{color:#8b5cf6}
+.fact span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.mode{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:#0d3558;box-shadow:0 18px 40px rgba(18,90,140,.22);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mode img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mode:hover img{transform:scale(1.05)}
+.mode .cap{position:absolute;inset:auto 0 0;padding:60px 18px 18px;color:#fff;background:linear-gradient(0deg,rgba(11,27,69,.9),rgba(11,27,69,0))}
+.mode .chip{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;margin-bottom:8px}
+.mode p{font-size:15px;color:#e3f1fb;margin-top:4px;line-height:1.4}
+
+.trailer{background:#1aa3cf url(img/fondo-agua.webp) center/cover;color:#fff}
+.trailer .lead{color:#fff;font-weight:700}
+.trailer::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,70,120,.55),rgba(8,70,120,.15) 45%,rgba(8,70,120,.35));pointer-events:none}
+.trailer .wrap{position:relative}
+.trailer h2,.trailer .lead{text-shadow:0 2px 12px rgba(0,40,80,.45)}
+.video{margin-top:36px;border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 24px 60px rgba(0,60,100,.4);position:relative}
+.video video{width:100%;height:100%;object-fit:cover}
+.video .round{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);min-height:0;padding:0;background:rgba(255,255,255,.22)}
+.video .round svg{width:42%;height:42%;margin-left:6%}
+.video .btn:active{transform:translate(-50%,-50%) scale(.95)}
+.video.playing .btn{display:none}
+
+.crew{background:linear-gradient(180deg,rgba(234,248,252,.92),rgba(234,248,252,.6) 60%,rgba(43,182,217,.6)),url(img/casetas-fila.webp) center 30%/cover}
+.crew .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.line{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;height:360px;margin-top:10px}
+.line img{height:82%;width:auto;margin:0 -14px;filter:drop-shadow(0 14px 12px rgba(11,27,69,.3));animation:bob 4s ease-in-out infinite}
+.line img:nth-child(odd){height:74%;animation-delay:-1.3s}
+.line img:nth-child(3){height:94%;z-index:2;animation-delay:-.6s}
+.line::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:34px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(11,27,69,.28),rgba(11,27,69,0) 70%);z-index:-1}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.list{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-weight:700}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#4fd8ec,#1f7fd6)}
+
+.end{background:linear-gradient(180deg,#43c3e3,#1f9fcf);color:#fff;text-align:center;padding:96px 0 120px;overflow:hidden}
+.end h2{font-size:clamp(36px,6vw,60px)}
+.end .lead{margin:14px auto 0}
+.end .cta{justify-content:center;animation:none}
+.soon{margin-top:18px;font-size:15px;color:#eafaff}
+.end .lead{color:#eafaff}
+footer{background:var(--deep);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px;color:#a9bddb}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+footer a:hover{color:#fff}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .modes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1 * var(--pad));padding:4px var(--pad) 20px;scrollbar-width:none}
+ .modes::-webkit-scrollbar{display:none}
+ .mode{flex:0 0 min(72vw,300px);scroll-snap-align:center}
+ .crew .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .line{height:300px;order:-1}
+}
+@media (max-width:640px){
+ .hero{align-items:flex-end}
+ .hero picture img{object-position:50% 40%}
+ .shots{display:none}
+ .hero::before{background:linear-gradient(0deg,rgba(11,27,69,.88) 0%,rgba(11,27,69,.6) 40%,rgba(11,27,69,0) 68%)}
+ .hero .wrap{padding-bottom:96px}
+ .hero-in{max-width:none}
+ .cta .btn{flex:1 1 100%}
+ .facts{grid-template-columns:minmax(0,1fr);gap:10px}
+ .fact{display:flex;align-items:baseline;gap:14px;padding:16px 18px}
+ .fact span{margin:0}
+ .band{padding:64px 0}
+ .line{height:260px}
+ .line img{margin:0 -20px}
+}
+/* teléfono de lado: poca altura */
+@media (max-height:500px) and (orientation:landscape){
+ .hero{min-height:100svh}
+ .hero .wrap{padding-top:calc(env(safe-area-inset-top) + 16px);padding-bottom:40px;padding-left:max(var(--pad),env(safe-area-inset-left) + 8px)}
+ .logo{width:min(280px,40vw)}
+ .tag{margin-top:6px;font-size:19px}.sub{display:none}
+ .cta{margin-top:16px}.cta .btn{min-height:48px;font-size:17px}
+ .note{margin-top:10px}
+ .wave{height:48px}
+ .shots{height:80vh;right:max(3vw,env(safe-area-inset-right) + 8px);top:54%}
+}
+@media (min-width:641px) and (max-width:1060px) and (min-height:501px){
+ .shots{height:min(46vh,480px);opacity:.95}
+ .hero{align-items:flex-end}.hero .wrap{padding-bottom:110px}
+ .shots{top:32%}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar" aria-hidden="true">
+  <a href="#inicio" aria-label="Water Rumble, volver arriba"><img src="img/logo.svg" alt="" width="69" height="40"></a>
+  <a class="btn play" href="https://brayanheyliger.github.io/guerrilla/" tabindex="-1">Jugar</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <picture>
+    <source media="(max-width:640px) and (orientation:portrait)" srcset="img/casetas-vertical.webp">
+    <img src="img/casetas-fondo.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="shots" aria-hidden="true">
+    <img class="s1" src="img/dia-vertical.webp" alt="" width="700" height="1521">
+    <img class="s2" src="img/noche-vertical.webp" alt="" width="700" height="1521">
+  </div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-in">
+      <h1><img class="logo" src="img/logo.svg" alt="Water Rumble" width="440" height="278"></h1>
+      <p class="tag">Guerra de agua en la playa, 4&nbsp;contra&nbsp;4.</p>
+      <p class="sub">Elige tu surfista, carga tu pistola de agua y moja al otro equipo antes de que se acabe el tiempo.</p>
+      <div class="cta">
+        <a class="btn play" href="https://brayanheyliger.github.io/guerrilla/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          Jugar gratis
+        </a>
+        <a class="btn glass" href="#trailer">Ver tráiler</a>
+      </div>
+      <p class="note"><span>Gratis</span><span>Sin descargar nada</span><span>En el teléfono, ponlo de lado</span></p>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#bfeaf6" d="M0 50 Q180 20 360 50 T720 50 T1080 50 T1440 50 T1800 50 T2160 50 T2520 50 T2880 50 V90 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#eaf8fc" d="M0 62 Q240 36 480 62 T960 62 T1440 62 T1920 62 T2400 62 T2880 62 V90 H0Z"/></svg>
+  </div>
+</section>
+
+<section class="band" id="juego">
+  <div class="wrap">
+    <h2 class="reveal">Moja todo a tu paso</h2>
+    <p class="lead reveal">Cubre el mapa con el agua de tu equipo, empapa a tus rivales y gana la partida. Se juega en segundos y cada mapa guarda una sorpresa.</p>
+    <div class="facts">
+      <div class="fact reveal"><b>4 vs 4</b><span>equipos en cada partida</span></div>
+      <div class="fact reveal"><b>4</b><span>modos de juego</span></div>
+      <div class="fact reveal"><b>90 s</b><span>por partida, rápida y con tensión</span></div>
+    </div>
+    <div class="modes" id="modes"></div>
+  </div>
+</section>
+
+<section class="band trailer" id="trailer">
+  <div class="wrap">
+    <h2 class="reveal">Míralo en acción</h2>
+    <p class="lead reveal">Primera persona, tiburón, propulsor, armas nuevas y la marea final.</p>
+    <div class="video reveal" id="video">
+      <video id="vid" src="video/trailer.mp4" poster="img/trailer-portada.jpg" preload="none" playsinline></video>
+      <button class="btn glass round" id="vplay" type="button" aria-label="Reproducir el tráiler">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="band crew" id="surfistas">
+  <div class="wrap grid">
+    <div>
+      <h2 class="reveal">Tu surfista, a tu estilo</h2>
+      <p class="lead reveal">Elige entre decenas de surfistas y vístelos con lo que ganas jugando.</p>
+      <ul class="list reveal">
+        <li>Trajes, ropa, cascos, gorros y máscaras</li>
+        <li>Pistolas de agua y metralletas, cada una con su forma de jugar</li>
+        <li>Mapas de playa, puerto, mercado, canales, parque acuático y una isla con volcán</li>
+        <li>Todo se compra con monedas del juego</li>
+      </ul>
+    </div>
+    <div class="line reveal" id="line" aria-label="Algunos surfistas del juego"></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="reveal">¿Te mojas?</h2>
+    <p class="lead reveal">Abre el juego ahora mismo, sin registrarte.</p>
+    <div class="cta reveal">
+      <a class="btn play" href="https://brayanheyliger.github.io/guerrilla/">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        Jugar gratis
+      </a>
+    </div>
+    <p class="soon reveal">Muy pronto en el App Store para iPhone.</p>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#16407a" d="M0 50 Q180 20 360 50 T720 50 T1080 50 T1440 50 T1800 50 T2160 50 T2520 50 T2880 50 V90 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#0b1b45" d="M0 62 Q240 36 480 62 T960 62 T1440 62 T1920 62 T2400 62 T2880 62 V90 H0Z"/></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Water Rumble, de HeyligerMedia</span>
+    <nav>
+      <a href="https://brayanheyliger.github.io/guerrilla/support.html">Soporte</a>
+      <a href="https://brayanheyliger.github.io/guerrilla/privacy.html">Privacidad</a>
+      <a href="https://brayanheyliger.github.io/">Más juegos y apps</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const modes = [
+    ['dia-vertical', 'Guerra de agua', 'Clásico', '#1f7fd6', 'Gana el equipo que moje más mapa.'],
+    ['modo-zona', 'Control de zona', 'Ranking', '#8b5cf6', 'Quédate con las zonas y no las sueltes.'],
+    ['modo-olas', 'Guerra de olas', 'Nuevo', '#10aabe', 'Surfea la ola y moja desde arriba.'],
+    ['modo-jefe', 'Jefe final', 'En equipo', '#e83e5a', 'Todos juntos contra el cangrejo gigante.']
+  ];
+  document.getElementById('modes').innerHTML = modes.map(([img, t, chip, c, d]) =>
+    `<article class="mode reveal"><img src="img/${img}.webp" alt="Partida real en el modo ${t}" loading="lazy"><div class="cap"><span class="chip" style="background:${c}">${chip}</span><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+  const crew = ['pina', 'dragon', 'tito', 'sandia', 'astro'];
+  document.getElementById('line').innerHTML = crew.map(n => `<img src="img/surfista-${n}.webp" alt="" loading="lazy">`).join('');
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bub = document.getElementById('bubbles');
+  if (!reduce) {
+    bub.innerHTML = Array.from({length: 16}, () => {
+      const s = 6 + Math.random() * 22;
+      return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;--x:${(Math.random() * 80 - 40).toFixed(0)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s"></i>`;
+    }).join('');
+  }
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const bar = document.getElementById('bar');
+  const heroObs = new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelectorAll('a').forEach(a => a.tabIndex = on ? 0 : -1);
+  }, {threshold: .12});
+  heroObs.observe(document.getElementById('inicio'));
+
+  const vid = document.getElementById('vid'), box = document.getElementById('video');
+  document.getElementById('vplay').addEventListener('click', () => {
+    box.classList.add('playing'); vid.controls = true;
+    const p = vid.play(); if (p) p.catch(() => {});
+  });
+  vid.addEventListener('play', () => { box.classList.add('playing'); vid.controls = true; });
+}
+</script>
+</body>
+</html>
